@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mzansi Trax</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Mzansi Trax</h1>
+    <div class="badge">LIVE PILOT ACTIVE</div>
+    <p class="sub">Independent Artist Submissions • Weekly Friday Chart</p>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" data-tab="chart" aria-selected="true">1. Friday Chart</button>
+    <button role="tab" data-tab="all" aria-selected="false">2. All Tracks</button>
+    <button role="tab" data-tab="submit" aria-selected="false">3. Submit</button>
+  </nav>
+
+  <div class="stats">
+    <div><span>Tracks Live</span><strong id="count">–</strong></div>
+    <div><span>Chart Cycle</span><strong>Friday</strong></div>
+    <div><span>Intake</span><strong>Open</strong></div>
+  </div>
+
+  <main>
+    <section id="listView">
+      <h2 id="listTitle">Top Tracks This Week</h2>
+      <div id="list" aria-live="polite"></div>
+    </section>
+
+    <section id="submitView" hidden>
+      <h2>Submit your music</h2>
+
+      <form id="loginForm" class="panel" novalidate>
+        <h2>Creator sign in</h2>
+        <p>For artists and producers. Listeners don't need to sign in.</p>
+        <label>Email or phone number
+          <input id="contact" autocomplete="username" placeholder="you@email.com or 082 123 4567">
+        </label>
+        <button class="primary">Sign in</button>
+        <div id="loginMsg" class="msg error" role="alert"></div>
+      </form>
+
+      <div id="creator" hidden>
+        <div class="who"><span id="who"></span><button type="button" id="logout">Sign out</button></div>
+        <form id="trackForm" class="panel">
+          <label>Artist or producer name<input name="artist" required maxlength="60"></label>
+          <label>Track or beat title<input name="title" required maxlength="80"></label>
+          <label>Genre
+            <select name="genre" required>
+              <option value="">Choose a genre</option>
+              <option>Amapiano</option><option>Hip hop</option><option>Afrobeats</option>
+              <option>Gqom</option><option>House</option><option>R&amp;B</option>
+              <option>Kwaito</option><option>Maskandi</option><option>Gospel</option><option>Other</option>
+            </select>
+          </label>
+          <label>I am a
+            <select name="role"><option>Artist</option><option>Producer</option></select>
+          </label>
+          <label>Audio link (optional if sending on WhatsApp)<input name="audioUrl" type="url" placeholder="https://"></label>
+          <label>Cover art link (optional)<input name="coverUrl" type="url" placeholder="https://"></label>
+          <label class="check"><input type="checkbox" required>
+            <span>I own the rights to this music and artwork, and agree to my details being used to review this submission.</span></label>
+          <button class="primary" id="sendBtn">Submit track</button>
+          <div id="formMsg" class="msg" role="status"></div>
+        </form>
+
+   <div class="panel">
+          <h2>Send files on WhatsApp</h2>
+          <p>Attach both your audio/beat and cover art in the chat that opens.</p>
+          <a class="wa" id="waDrop" target="_blank" rel="noopener">Send audio &amp; cover art on WhatsApp</a>
+          <div id="waMsg" class="msg error" role="alert"></div>
+      </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="player" hidden>
+  <div class="inner">
+    <div class="now">
+      <div><div class="title" id="nowTitle"></div><div class="meta" id="nowMeta"></div></div>
+      <button type="button" id="closePlayer" aria-label="Close player">✕</button>
+    </div>
+    <audio id="audio" controls preload="none"></audio>
+    <div id="playerMsg" class="msg error" role="alert"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
